@@ -1,0 +1,34 @@
+OPPORA - QUICK START (WINDOWS + XAMPP)
+
+1. Extract the complete ZIP to C:\xampp\htdocs\oppora_project
+2. Double-click setup_windows.bat
+3. Enter your MySQL root password (blank on many fresh XAMPP installs)
+4. Create the administrator email and password when prompted
+5. Start Apache when prompted
+6. Open http://localhost/oppora_project/public/
+
+The installer imports the original 16-table schema, demo records and the additive
+002_pathway_enhancements migration. Re-running the first-time installer resets
+the original Oppora schema and deletes existing records; do not do this on a
+populated database without a verified backup.
+
+Added student tools: programme comparison, CSV report export, temporary
+read-only career-guidance sharing, scholarships and opportunity listings.
+Added administrator tools: expanded catalogue verification indicators,
+opportunity maintenance and audit history.
+
+OCR is NOT enabled in this build. Students still enter and confirm grades
+manually. Native PDF/Excel export and bulk imports remain planned enhancements.
+The career-master view uses a student-created, seven-day read-only report link;
+career masters do not get accounts, preserving the original two-role design.
+
+Programme thresholds in the demo data are illustrative, not official admissions
+requirements. Replace and verify all catalogue data before real-world use.
+
+PHASE 1 EXPERIENCE
+------------------
+Students can use the Getting started checklist from the dashboard to follow the three core steps. Privacy & help is available from the top navigation. Admins can review the Programme verification queue on the administrator dashboard. Programme source and verification details should be maintained before using the sample catalogue for real advice.
+
+
+PUBLIC DEMO (OPTIONAL)
+See docs/PUBLIC_DEMO_XAMPP.md before exposing a demo. It configures a dedicated Apache port 8080 for Oppora only, then uses Cloudflare Tunnel to create a temporary public HTTPS URL. You can run scripts/start_public_demo_cloudflare.bat after completing the Apache setup. A stable short branded URL requires a domain and production/named-tunnel configuration.
