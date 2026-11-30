@@ -1,19 +1,41 @@
 .oppora-app {
-  --forest: #0b1f4d;
-  --forest-2: #0b6391;
-  --mint: #eaf6ff;
-  --mint-2: #cfeaff;
-  --paper: #f3f8ff;
-  --ink: #0c1a3a;
-  --muted: #536581;
-  --line: #dce8f4;
+  --navy: #0b1f4d;
+  --navy-deep: #061233;
+  --sky: #38bdf8;
+  --sky-soft: #a5e3ff;
+  --sky-pale: #e0f2ff;
+  --page: #f3f8ff;
+  --white: #fff;
+  --text: #0c1a3a;
+  --text-muted: #46597f;
+  --text-on-dark: #d6e6ff;
+  --link: #0b57b0;
+  --eyebrow: #0560a6;
+  --border: #6a7fa6;
+  --line-color: #cfe0f5;
+  --line-dark: #1c3568;
+  --heading-font: 'Space Grotesk', system-ui, sans-serif;
+  --body-font: 'DM Sans', system-ui, sans-serif;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --forest: var(--navy);
+  --forest-2: var(--link);
+  --mint: var(--sky-pale);
+  --mint-2: var(--sky-soft);
+  --paper: var(--page);
+  --ink: var(--text);
+  --muted: var(--text-muted);
+  --line: var(--line-color);
   --shadow: 0 16px 48px rgba(6, 18, 51, .08);
-  --oppora-navy: #061233;
-  --oppora-blue: #0b1f4d;
-  --oppora-cyan: #38bdf8;
-  --oppora-pale: #d6e6ff;
+  --oppora-navy: var(--navy-deep);
+  --oppora-blue: var(--navy);
+  --oppora-cyan: var(--sky);
+  --oppora-pale: var(--text-on-dark);
   background: var(--paper);
   color: var(--ink);
+  font-family: var(--body-font);
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .oppora-app .topbar {
@@ -21,13 +43,13 @@
   background: #fff;
 }
 
-.oppora-app .topbar .app-shell {
+.oppora-app .app-shell {
   max-width: 1160px;
 }
 
 .oppora-app .brand {
   color: var(--oppora-blue);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--heading-font);
   font-size: 26px;
   letter-spacing: -.5px;
 }
@@ -37,7 +59,7 @@
   height: 42px;
   border-radius: 10px;
   background: var(--oppora-blue);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--heading-font);
 }
 
 .oppora-app .brand-dot {
@@ -72,12 +94,6 @@
   color: var(--oppora-navy);
 }
 
-.oppora-app .nav-links a:focus-visible,
-.oppora-app .guest-nav a:focus-visible {
-  outline: 3px solid var(--oppora-cyan);
-  outline-offset: 2px;
-}
-
 .oppora-app .user-avatar {
   background: var(--mint-2);
   color: var(--oppora-blue);
@@ -108,7 +124,7 @@
 }
 
 .oppora-app .page-kicker {
-  color: var(--forest-2);
+  color: var(--eyebrow);
 }
 
 .oppora-app .page-title,
@@ -118,7 +134,7 @@
 .oppora-app .score-ring,
 .oppora-app .auth-form h2 {
   color: var(--oppora-navy);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--heading-font);
 }
 
 .oppora-app .page-subtitle {
@@ -140,6 +156,7 @@
 .oppora-app .purpose-card,
 .oppora-app .access-card {
   border-color: var(--line);
+  border-radius: var(--radius-lg);
   box-shadow: 0 8px 26px rgba(6, 18, 51, .06);
 }
 
@@ -190,7 +207,8 @@
 
 .oppora-app .form-control,
 .oppora-app .form-select {
-  border-color: #cddced;
+  border-color: var(--border);
+  border-radius: var(--radius);
 }
 
 .oppora-app .form-control:focus,
@@ -246,7 +264,7 @@
 }
 
 .oppora-app .app-footer {
-  border-color: #1c3568;
+  border-color: var(--line-dark);
   background: var(--oppora-navy);
   color: var(--oppora-pale);
 }
@@ -261,8 +279,18 @@
 .oppora-app select:focus-visible,
 .oppora-app textarea:focus-visible,
 .oppora-app summary:focus-visible {
-  outline: 3px solid var(--oppora-cyan);
-  outline-offset: 3px;
+  outline: 3px solid var(--white);
+  box-shadow: 0 0 0 6px var(--link);
+}
+
+.oppora-app .btn {
+  border-radius: var(--radius);
+  transition: transform .2s, box-shadow .2s, background-color .2s, border-color .2s;
+}
+
+.oppora-app .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(56, 189, 248, .4);
 }
 
 @media (max-width: 640px) {

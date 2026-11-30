@@ -45,7 +45,7 @@ require __DIR__ . '/../partials/header.php';
   <div class="row g-4">
     <div class="col-lg-7">
       <div class="surface surface-pad h-100">
-        <div class="d-flex justify-content-between align-items-start"><div><div class="page-kicker">Your latest report</div><h2 class="section-title mt-1">A recent eligibility check</h2></div><a href="?page=history" class="small fw-bold text-decoration-none" style="color:var(--forest)">View all</a></div>
+        <div class="d-flex justify-content-between align-items-start"><div><div class="page-kicker">Your latest report</div><h2 class="section-title mt-1">A recent eligibility check</h2></div><a href="?page=history" class="small fw-bold text-decoration-none" style="color:var(--link)">View all</a></div>
         <?php if ($latest): ?>
           <div class="d-flex align-items-center justify-content-between gap-3 mt-4 mb-3"><div><div class="fw-bold"><?= e($latest['title']) ?></div><div class="muted-small mt-1"><?= e($latest['institution']) ?> · <?= e(format_date($latest['checked_on'])) ?></div></div><span class="badge-soft <?= $latest['status']==='eligible'?'badge-success':'badge-warning' ?>"><?= $latest['status']==='eligible'?'Eligible':'Not eligible' ?></span></div>
           <a href="?page=result&id=<?= (int)$latest['result_id'] ?>" class="btn btn-soft">Open explained report →</a>

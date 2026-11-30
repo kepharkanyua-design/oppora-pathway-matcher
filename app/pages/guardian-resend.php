@@ -27,7 +27,7 @@ require __DIR__ . '/../partials/header.php';
         <div class="mb-4"><label class="form-label" for="password">Student password</label><input class="form-control" type="password" id="password" name="password" required autocomplete="current-password"></div>
         <button class="btn btn-primary w-100 py-3" type="submit">Request new guardian email</button>
       </form>
-      <p class="text-secondary small mt-4 mb-0"><a class="fw-bold text-decoration-none" style="color:var(--forest)" href="?page=login&amp;role=student">Back to sign in</a></p>
+      <p class="text-secondary small mt-4 mb-0"><a class="fw-bold text-decoration-none" style="color:var(--link)" href="?page=login&amp;role=student">Back to sign in</a></p>
     </section>
   </div>
 </div>

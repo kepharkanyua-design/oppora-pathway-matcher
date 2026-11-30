@@ -52,7 +52,7 @@ require __DIR__ . '/../partials/header.php';
         <div class="mb-4"><label class="form-label" for="password_confirm">Confirm password</label><input class="form-control" type="password" id="password_confirm" name="password_confirm" minlength="8" required></div>
         <button class="btn btn-primary w-100 py-3" type="submit">Create account <span class="ms-2">→</span></button>
       </form>
-      <p class="text-secondary small mt-4 mb-0">Already registered? <a class="fw-bold text-decoration-none" style="color:var(--forest)" href="?page=login">Sign in</a></p>
+      <p class="text-secondary small mt-4 mb-0">Already registered? <a class="fw-bold text-decoration-none" style="color:var(--link)" href="?page=login">Sign in</a></p>
     </section>
   </div>
 </div>

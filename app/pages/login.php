@@ -42,14 +42,14 @@ require __DIR__ . '/../partials/header.php';
         <div class="mb-4"><label class="form-label" for="password">Password</label><input class="form-control" type="password" id="password" name="password" required autocomplete="current-password"></div>
         <button class="btn btn-primary w-100 py-3" type="submit">Sign in <span class="ms-2">→</span></button>
       </form>
-      <p class="text-secondary small mt-3 mb-0"><a class="fw-bold text-decoration-none" style="color:var(--forest)" href="?page=forgot-password">Forgot your password?</a></p>
-      <p class="text-secondary small mt-2 mb-0">Waiting for guardian confirmation? <a class="fw-bold text-decoration-none" style="color:var(--forest)" href="?page=guardian-resend">Request another email</a></p>
+      <p class="text-secondary small mt-3 mb-0"><a class="fw-bold text-decoration-none" style="color:var(--link)" href="?page=forgot-password">Forgot your password?</a></p>
+      <p class="text-secondary small mt-2 mb-0">Waiting for guardian confirmation? <a class="fw-bold text-decoration-none" style="color:var(--link)" href="?page=guardian-resend">Request another email</a></p>
       <?php if (!$isAdminLogin): ?>
-        <p class="text-secondary small mt-4 mb-0">New to Oppora? <a class="fw-bold text-decoration-none" style="color:var(--forest)" href="?page=register">Create your student account</a></p>
+        <p class="text-secondary small mt-4 mb-0">New to Oppora? <a class="fw-bold text-decoration-none" style="color:var(--link)" href="?page=register">Create your student account</a></p>
       <?php else: ?>
         <p class="text-secondary small mt-4 mb-0">Need an administrator account? Contact the system owner. Admin accounts are not created through public registration.</p>
       <?php endif; ?>
-      <p class="text-secondary small mt-3 mb-0"><a class="fw-bold text-decoration-none" style="color:var(--forest)" href="?page=about#access">← Back to role selection</a></p>
+      <p class="text-secondary small mt-3 mb-0"><a class="fw-bold text-decoration-none" style="color:var(--link)" href="?page=about#access">← Back to role selection</a></p>
     </section>
   </div>
 </div>

@@ -1,9 +1,9 @@
 .auth-page {
-  --auth-navy: #061233;
-  --auth-blue: #0b1f4d;
-  --auth-cyan: #38bdf8;
-  --auth-pale: #d6e6ff;
-  background: #f3f8ff;
+  --auth-navy: var(--navy-deep);
+  --auth-blue: var(--navy);
+  --auth-cyan: var(--sky);
+  --auth-pale: var(--text-on-dark);
+  background: var(--page);
 }
 
 .auth-page .topbar {
@@ -66,7 +66,7 @@
 }
 
 .auth-page .auth-form .page-kicker {
-  color: #0b6391;
+  color: var(--eyebrow);
 }
 
 .auth-page .auth-form .form-control:focus {
@@ -82,17 +82,17 @@
 
 .auth-page .auth-form .btn-primary:hover,
 .auth-page .auth-form .btn-primary:focus {
-  border-color: #7dd3fc;
-  background: #7dd3fc;
+  border-color: var(--sky-soft);
+  background: var(--sky-soft);
   color: var(--auth-navy);
 }
 
 .auth-page .auth-form a {
-  color: #0b6391;
+  color: var(--link);
 }
 
 .auth-page .app-footer {
-  border-color: #1c3568;
+  border-color: var(--line-dark);
   background: var(--auth-navy);
   color: var(--auth-pale);
 }

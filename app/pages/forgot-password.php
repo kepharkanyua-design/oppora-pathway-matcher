@@ -26,7 +26,7 @@ require __DIR__ . '/../partials/header.php';
         <div class="mb-4"><label class="form-label" for="email">Email address</label><input class="form-control" type="email" id="email" name="email" required maxlength="190" autocomplete="email" value="<?= e($_POST['email'] ?? '') ?>"></div>
         <button class="btn btn-primary w-100 py-3" type="submit">Send reset link</button>
       </form>
-      <p class="text-secondary small mt-4 mb-0"><a class="fw-bold text-decoration-none" style="color:var(--forest)" href="?page=login&amp;role=student">Back to sign in</a></p>
+      <p class="text-secondary small mt-4 mb-0"><a class="fw-bold text-decoration-none" style="color:var(--link)" href="?page=login&amp;role=student">Back to sign in</a></p>
     </section>
   </div>
 </div>

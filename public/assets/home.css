@@ -1,12 +1,12 @@
 .home-page,
 .public-page {
-  --home-navy: #061233;
-  --home-blue: #0b1f4d;
-  --home-cyan: #38bdf8;
-  --home-pale: #a5e3ff;
-  --home-ink: #0c1a3a;
-  background: #f3f8ff;
-  color: var(--home-ink);
+  --home-navy: var(--navy-deep);
+  --home-blue: var(--navy);
+  --home-cyan: var(--sky);
+  --home-pale: var(--sky-soft);
+  --home-ink: var(--text);
+  background: var(--page);
+  color: var(--text);
 }
 
 .home-page .app-main {
@@ -132,7 +132,7 @@
 }
 
 .public-page .page-kicker {
-  color: #0b6391;
+  color: var(--eyebrow);
 }
 
 .public-page .page-title,
@@ -142,16 +142,16 @@
 }
 
 .public-page .page-subtitle {
-  color: #536581;
+  color: var(--text-muted);
 }
 
 .public-page .page-wrap a:not(.btn) {
-  color: #0b6391;
+  color: var(--link);
 }
 
 .public-page .surface,
 .public-page .programme-card {
-  border-color: #dce8f4;
+  border-color: var(--line-color);
   box-shadow: 0 8px 26px rgba(6, 18, 51, .06);
 }
 
