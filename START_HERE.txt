@@ -7,10 +7,10 @@ OPPORA - QUICK START (WINDOWS + XAMPP)
 5. Start Apache when prompted
 6. Open http://localhost/oppora_project/public/
 
-The installer imports the original 16-table schema, demo records and the additive
-002_pathway_enhancements migration. Re-running the first-time installer resets
-the original Oppora schema and deletes existing records; do not do this on a
-populated database without a verified backup.
+The installer imports the original schema, demo records, and the additive
+002_pathway_enhancements and 003_account_email_flows migrations. Re-running the
+first-time installer resets the Oppora schema and deletes existing records; do
+not do this on a populated database without a verified backup.
 
 Added student tools: programme comparison, CSV report export, temporary
 read-only career-guidance sharing, scholarships and opportunity listings.

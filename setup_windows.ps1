@@ -47,7 +47,7 @@ try {
     Write-Host '==========================================' -ForegroundColor Cyan
     Write-Host ''
 
-    foreach ($required in @('database\schema.sql','database\demo_seed.sql','database\migrations\002_pathway_enhancements.sql','scripts\create_admin.php','tests\smoke.php')) {
+    foreach ($required in @('database\schema.sql','database\demo_seed.sql','database\migrations\002_pathway_enhancements.sql','database\migrations\003_account_email_flows.sql','scripts\create_admin.php','tests\smoke.php')) {
         if (-not (Test-Path (Join-Path $ProjectRoot $required))) { throw "Missing project file: $required. Extract the complete Oppora ZIP first." }
     }
 
@@ -97,7 +97,8 @@ try {
         $schema = [IO.File]::ReadAllText((Join-Path $ProjectRoot 'database\schema.sql'))
         $seed = [IO.File]::ReadAllText((Join-Path $ProjectRoot 'database\demo_seed.sql'))
         $enhancements = [IO.File]::ReadAllText((Join-Path $ProjectRoot 'database\migrations\002_pathway_enhancements.sql'))
-        Invoke-MySql ($schema + "`r`n" + $seed + "`r`n" + $enhancements)
+        $accountFlows = [IO.File]::ReadAllText((Join-Path $ProjectRoot 'database\migrations\003_account_email_flows.sql'))
+        Invoke-MySql ($schema + "`r`n" + $seed + "`r`n" + $enhancements + "`r`n" + $accountFlows)
         Write-Host 'Database imported.' -ForegroundColor Green
 
         # Create a dedicated application account instead of running the web app as MySQL root.

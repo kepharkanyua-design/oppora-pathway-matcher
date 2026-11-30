@@ -48,7 +48,7 @@ The migration creates `slip_ocr_drafts` as a future extension point only. OCR pr
 
 1. Requirements review: approve the additions and preserve the original actors, system boundary and eligibility rules.
 2. Analysis/design: update use cases, context/DFD, ERD, data dictionary, wireframes and traceability matrix for the new data stores and read-only sharing flow.
-3. Implementation: apply `database/migrations/002_pathway_enhancements.sql`, then deploy the PHP pages and role-protected actions.
+3. Implementation: apply `database/migrations/002_pathway_enhancements.sql` and `database/migrations/003_account_email_flows.sql`, then deploy the PHP pages and role-protected actions.
 4. Verification: run original 37 cases plus the enhancement tests below; return defects to implementation and retest.
 5. Acceptance: students validate dashboard/comparison/report clarity; administrators validate change history and source verification; career masters review the shared report without receiving accounts.
 

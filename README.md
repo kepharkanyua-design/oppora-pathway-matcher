@@ -11,7 +11,7 @@ The implementation retains the stack already selected in the project documents:
 - HTML, CSS, JavaScript and Bootstrap 5.3
 - Apache/XAMPP for local development
 
-No PHP framework, machine-learning service, KUCCPS connection, email provider or external admissions API is required.
+No PHP framework, machine-learning service, KUCCPS connection or external admissions API is required. Password recovery and guardian approval use the hosting server's configured PHP mail transport.
 
 ## What is implemented
 
@@ -19,7 +19,9 @@ No PHP framework, machine-learning service, KUCCPS connection, email provider or
 
 - Public About Oppora page with a project overview, catchphrase, mission and vision, and a short explanation of the pathway-matching process.
 - Separate student and administrator sign-in choices. The login handler verifies that the account role matches the selected sign-in path.
-- Student self-registration remains available; administrator accounts are provisioned through the authorised setup process.
+- Registration includes a required acknowledgement of the current prototype privacy information and an age-group confirmation. Accounts for students under 18 remain inactive until a guardian confirms by email; declined requests are removed.
+- One-time password reset links expire after one hour. Guardian approval links expire after 48 hours and can be reissued by the student.
+- Administrator accounts are provisioned through the authorised setup process.
 
 
 ### Student workspace
@@ -47,6 +49,7 @@ No PHP framework, machine-learning service, KUCCPS connection, email provider or
 - Server-side role checks on every protected route.
 - Student record ownership is derived from the authenticated session, not a URL-supplied student ID.
 - PDO prepared statements, CSRF tokens, bcrypt password hashing and session ID regeneration.
+- Expiring, single-use password reset tokens; guardian consent tokens are stored as hashes and limited to one request every 15 minutes.
 - 30-minute inactivity timeout by default (configurable).
 - Uploads stored outside the public web root and downloaded only through an ownership-checked route.
 - Database transactions for profile updates, slip saving and eligibility report creation.
@@ -87,7 +90,8 @@ Phase 1 strengthens the first-use experience and the trust information around Op
 ### Known Phase 1 limits
 
 - The verification queue checks for missing source details and verification dates older than 365 days; it does not independently validate a source or prove that a programme is current.
-- No email verification, password reset workflow, centrally shared login-rate limit, production privacy/legal review or account-data deletion workflow is included in this phase.
+- Email delivery must be configured and tested on the hosting server before password resets or guardian approval can be used. PHP `mail()` may not be configured on a local Windows XAMPP install.
+- A production privacy/legal review, approved support contact, data-retention/deletion procedure and centrally shared login-rate limit are not included.
 - Students still enter and confirm KCSE grades manually; OCR, bulk catalogue import, native PDF/Excel reports, and live KUCCPS integration remain out of scope.
 - The prototype's administrator must replace demonstration thresholds and verify every live programme requirement for the relevant intake before actual student use.
 
@@ -99,7 +103,7 @@ Phase 1 strengthens the first-use experience and the trust information around Op
 2. Copy the `OPPORA` folder into the `htdocs` directory inside that XAMPP installation. The setup helper uses the matching XAMPP installation even if it is not at `C:\xampp`.
 3. Start **Apache** and **MySQL** from the XAMPP Control Panel.
 4. Open phpMyAdmin at `http://localhost/phpmyadmin`.
-5. Import `database/schema.sql`, then import `database/demo_seed.sql` into the `oppora` database. The schema script creates the database.
+5. Import `database/schema.sql`, `database/demo_seed.sql`, and then migrations `database/migrations/002_pathway_enhancements.sql` and `database/migrations/003_account_email_flows.sql` into the `oppora` database. The schema script creates the database.
 6. Open a terminal in `C:\xampp\htdocs\oppora_project` and create the first administrator:
 
    ```powershell
@@ -113,6 +117,8 @@ Phase 1 strengthens the first-use experience and the trust information around Op
 10. Sign in separately with the administrator credentials to maintain the catalogue and rules.
 
 The Bootstrap and font assets are loaded from their CDNs, so the browser needs internet access for those vendor styles/scripts. Oppora uses its own database (`oppora`) and connection settings, independent from other applications in the same XAMPP instance; its local defaults are host `127.0.0.1` and port `3306`. The Windows setup helper creates a dedicated `oppora_app` account and stores its local credentials in the git-ignored `app/config.local.php`; manual installations can use environment variables or the documented root defaults. For another environment, set `OPPORA_DB_HOST`, `OPPORA_DB_PORT`, `OPPORA_DB_NAME`, `OPPORA_DB_USER`, `OPPORA_DB_PASS`, `OPPORA_ENV` and optionally `OPPORA_SESSION_TIMEOUT` as environment variables. Change the XAMPP root MySQL password for any shared or hosted installation.
+
+For account emails, set `OPPORA_APP_URL` to the canonical public URL of the application (for example `https://example.org/oppora/public`) and `OPPORA_MAIL_FROM` to a verified sender address. Configure the host's PHP mail transport and test it before enabling live registration. Do not put mail credentials in source control. The local XAMPP setup does not configure outbound email automatically.
 
 ## Demonstration data warning
 
@@ -191,7 +197,7 @@ For a local demo, export the `oppora` database regularly in phpMyAdmin (Export â
 
 The updated package adds a student programme comparison shortlist, a CSV eligibility-report export, a student-initiated seven-day read-only career-guidance share link, curated scholarship/opportunity listings, administrator opportunity maintenance, catalogue audit history, and additional programme verification analytics.
 
-For a fresh installation, `setup_windows.bat` imports `database/migrations/002_pathway_enhancements.sql` after the base schema and demonstration data. For an existing database, back it up first, then import that migration once through phpMyAdmin. Do not rerun the base `schema.sql` against a database containing records: it drops and recreates the original tables.
+For a fresh installation, `setup_windows.bat` imports both `database/migrations/002_pathway_enhancements.sql` and `database/migrations/003_account_email_flows.sql` after the base schema and demonstration data. For an existing database, back it up first, then import each migration once through phpMyAdmin. Do not rerun the base `schema.sql` against a database containing records: it drops and recreates the original tables.
 
 The original two authenticated roles are retained. Career masters remain secondary stakeholders without accounts; the student can share one time-limited read-only report for a guidance discussion. Oppora still does not connect live to KUCCPS.
 

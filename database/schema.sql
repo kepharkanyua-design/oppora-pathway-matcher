@@ -14,6 +14,8 @@ DROP TABLE IF EXISTS profile_work_types;
 DROP TABLE IF EXISTS profile_career_areas;
 DROP TABLE IF EXISTS profile_interests;
 DROP TABLE IF EXISTS profile_subjects;
+DROP TABLE IF EXISTS student_guardian_consents;
+DROP TABLE IF EXISTS password_reset_tokens;
 DROP TABLE IF EXISTS students;
 DROP TABLE IF EXISTS programmes;
 DROP TABLE IF EXISTS universities;

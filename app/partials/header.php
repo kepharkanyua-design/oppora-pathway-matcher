@@ -2,31 +2,42 @@
 $pageTitle = $pageTitle ?? 'Your pathway starts here';
 $user = current_user();
 $activePage = $_GET['page'] ?? '';
+$isHomePage = $isHomePage ?? false;
+$isPublicPage = $isPublicPage ?? false;
+$isAuthPage = $isAuthPage ?? false;
+$usePublicTheme = $isHomePage || $isPublicPage;
 ?>
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#103b35">
+  <meta name="theme-color" content="<?= $usePublicTheme || $isAuthPage ? '#061233' : '#103b35' ?>">
   <title><?= e($pageTitle) ?> · Oppora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <?php if ($usePublicTheme || $isAuthPage): ?><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><?php endif; ?>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/app.css" rel="stylesheet">
+  <?php if ($isAuthPage): ?><link href="assets/auth.css" rel="stylesheet"><?php endif; ?>
+  <?php if ($usePublicTheme): ?><link href="assets/home.css" rel="stylesheet"><?php endif; ?>
 </head>
-<body>
+<body class="<?= $isHomePage ? 'home-page' : '' ?><?= $isPublicPage ? ' public-page' : '' ?><?= $isAuthPage ? ' auth-page' : '' ?>">
+<?php if ($isHomePage): ?>
+  <div class="home-topline"><div class="home-shell"><span>A clearer path after Form Four</span><span>A guidance tool, not an admissions authority</span></div></div>
+<?php endif; ?>
 <header class="topbar">
-  <div class="container-fluid app-shell d-flex align-items-center justify-content-between gap-3">
+  <div class="container-fluid app-shell d-flex align-items-center justify-content-between gap-3 <?= $user ? '' : 'guest-header' ?>">
     <a class="brand" href="?page=<?= $user ? ($user['role']==='admin'?'admin-dashboard':'dashboard') : 'about' ?>">
-      <span class="brand-mark">O</span><span>oppora<span class="brand-dot">.</span></span>
+      <span class="brand-mark" aria-hidden="true">O</span><span>oppora<span class="brand-dot">.</span></span>
     </a>
     <?php if ($user): ?>
       <button class="mobile-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
       <nav id="mainNav" class="collapse navbar-collapse topnav d-lg-flex justify-content-end">
         <div class="nav-links">
-          <a class="<?= $activePage==='about'?'active':'' ?>" href="?page=about">About Oppora</a>
+          <a class="<?= $activePage==='about'?'active':'' ?>" href="?page=about#about">About Oppora</a>
+          <a href="?page=about#how">How it works</a>
           <a class="<?= $activePage==='privacy'?'active':'' ?>" href="?page=privacy">Privacy &amp; help</a>
           <?php if ($user['role'] === 'student'): ?>
             <a class="<?= $activePage==='dashboard'?'active':'' ?>" href="?page=dashboard">Overview</a>
@@ -53,10 +64,13 @@ $activePage = $_GET['page'] ?? '';
         </div>
       </nav>
     <?php else: ?>
-      <div class="d-flex gap-2 align-items-center">
+      <div class="guest-nav d-flex gap-2 align-items-center">
         <a class="nav-login" href="?page=about#about">About Oppora</a>
+        <a class="nav-login" href="?page=about#how">How it works</a>
+        <a class="nav-login" href="?page=programmes">Programmes</a>
         <a class="nav-login" href="?page=privacy">Privacy &amp; help</a>
-        <a class="btn btn-primary btn-sm px-3" href="?page=about#access">Sign in</a>
+        <a class="nav-login" href="?page=login&amp;role=student">Sign in</a>
+        <a class="btn btn-primary btn-sm px-3" href="?page=register">Create account</a>
       </div>
     <?php endif; ?>
   </div>

@@ -1,9 +1,10 @@
 <?php
-$user=require_role('student');$pdo=db();$pageTitle='Explore programmes';
+$user=current_user();if($user)require_role('student');$pdo=db();$pageTitle='Explore programmes';
 $q=trim((string)($_GET['q']??''));$institution=(int)($_GET['institution']??0);
 $sql='SELECT p.programme_id,p.title,p.award,p.description,u.name AS institution,u.location,(SELECT COUNT(*) FROM programme_requirements pr WHERE pr.programme_id=p.programme_id) AS rule_count FROM programmes p JOIN universities u ON u.university_id=p.university_id WHERE p.is_active=1 AND u.is_active=1';
 $params=[];if($q!==''){$sql.=' AND (p.title LIKE ? OR u.name LIKE ? OR p.description LIKE ?)';$like='%'.$q.'%';$params=[$like,$like,$like];}if($institution){$sql.=' AND u.university_id=?';$params[]=$institution;}$sql.=' ORDER BY p.title LIMIT 100';$stmt=$pdo->prepare($sql);$stmt->execute($params);$rows=$stmt->fetchAll();
 $institutions=$pdo->query('SELECT university_id,name FROM universities WHERE is_active=1 ORDER BY name')->fetchAll();
+$isPublicPage = true;
 require __DIR__.'/../partials/header.php';
 ?>
 <div class="container app-shell page-wrap">
