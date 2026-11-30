@@ -12,18 +12,19 @@ $usePublicTheme = $isHomePage || $isPublicPage;
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="<?= $usePublicTheme || $isAuthPage ? '#061233' : '#103b35' ?>">
+  <meta name="theme-color" content="#061233">
   <title><?= e($pageTitle) ?> · Oppora</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <?php if ($usePublicTheme || $isAuthPage): ?><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><?php endif; ?>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="assets/app.css" rel="stylesheet">
+  <link href="assets/theme.css" rel="stylesheet">
   <?php if ($isAuthPage): ?><link href="assets/auth.css" rel="stylesheet"><?php endif; ?>
   <?php if ($usePublicTheme): ?><link href="assets/home.css" rel="stylesheet"><?php endif; ?>
 </head>
-<body class="<?= $isHomePage ? 'home-page' : '' ?><?= $isPublicPage ? ' public-page' : '' ?><?= $isAuthPage ? ' auth-page' : '' ?>">
+<body class="oppora-app<?= $isHomePage ? ' home-page' : '' ?><?= $isPublicPage ? ' public-page' : '' ?><?= $isAuthPage ? ' auth-page' : '' ?>">
 <?php if ($isHomePage): ?>
   <div class="home-topline"><div class="home-shell"><span>A clearer path after Form Four</span><span>A guidance tool, not an admissions authority</span></div></div>
 <?php endif; ?>

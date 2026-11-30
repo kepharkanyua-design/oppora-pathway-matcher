@@ -1,0 +1,272 @@
+.oppora-app {
+  --forest: #0b1f4d;
+  --forest-2: #0b6391;
+  --mint: #eaf6ff;
+  --mint-2: #cfeaff;
+  --paper: #f3f8ff;
+  --ink: #0c1a3a;
+  --muted: #536581;
+  --line: #dce8f4;
+  --shadow: 0 16px 48px rgba(6, 18, 51, .08);
+  --oppora-navy: #061233;
+  --oppora-blue: #0b1f4d;
+  --oppora-cyan: #38bdf8;
+  --oppora-pale: #d6e6ff;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.oppora-app .topbar {
+  border-bottom: 4px solid var(--oppora-cyan);
+  background: #fff;
+}
+
+.oppora-app .topbar .app-shell {
+  max-width: 1160px;
+}
+
+.oppora-app .brand {
+  color: var(--oppora-blue);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 26px;
+  letter-spacing: -.5px;
+}
+
+.oppora-app .brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--oppora-blue);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.oppora-app .brand-dot {
+  color: var(--oppora-cyan);
+}
+
+.oppora-app .nav-links a,
+.oppora-app .guest-nav .nav-login {
+  color: #263a5f;
+}
+
+.oppora-app .nav-links a.active,
+.oppora-app .nav-links a:hover,
+.oppora-app .guest-nav .nav-login:hover {
+  background: #e0f2ff;
+  color: var(--oppora-blue);
+}
+
+.oppora-app .guest-nav .btn-primary,
+.oppora-app .btn-primary {
+  border-color: var(--oppora-cyan);
+  background: var(--oppora-cyan);
+  color: var(--oppora-navy);
+}
+
+.oppora-app .guest-nav .btn-primary:hover,
+.oppora-app .guest-nav .btn-primary:focus,
+.oppora-app .btn-primary:hover,
+.oppora-app .btn-primary:focus {
+  border-color: var(--oppora-pale);
+  background: var(--oppora-pale);
+  color: var(--oppora-navy);
+}
+
+.oppora-app .nav-links a:focus-visible,
+.oppora-app .guest-nav a:focus-visible {
+  outline: 3px solid var(--oppora-cyan);
+  outline-offset: 2px;
+}
+
+.oppora-app .user-avatar {
+  background: var(--mint-2);
+  color: var(--oppora-blue);
+}
+
+.oppora-app .logout-link {
+  color: #536581;
+}
+
+.oppora-app .logout-link:hover {
+  color: var(--oppora-blue);
+}
+
+.oppora-app .mobile-nav-toggle {
+  border-color: var(--oppora-blue);
+}
+
+.oppora-app .mobile-nav-toggle span {
+  background: var(--oppora-blue);
+}
+
+.oppora-app .app-main {
+  background: var(--paper);
+}
+
+.oppora-app .page-wrap {
+  padding-top: 40px;
+}
+
+.oppora-app .page-kicker {
+  color: var(--forest-2);
+}
+
+.oppora-app .page-title,
+.oppora-app .section-title,
+.oppora-app .stat-value,
+.oppora-app .programme-card h3,
+.oppora-app .score-ring,
+.oppora-app .auth-form h2 {
+  color: var(--oppora-navy);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.oppora-app .page-subtitle {
+  color: var(--muted);
+}
+
+.oppora-app .app-main a:not(.btn) {
+  color: var(--forest-2);
+}
+
+.oppora-app .app-main a:not(.btn):hover {
+  color: var(--oppora-navy);
+}
+
+.oppora-app .surface,
+.oppora-app .stat-card,
+.oppora-app .programme-card,
+.oppora-app .how-card,
+.oppora-app .purpose-card,
+.oppora-app .access-card {
+  border-color: var(--line);
+  box-shadow: 0 8px 26px rgba(6, 18, 51, .06);
+}
+
+.oppora-app .hero-panel {
+  background: linear-gradient(125deg, var(--oppora-navy), var(--oppora-blue));
+}
+
+.oppora-app .hero-panel p {
+  color: var(--oppora-pale);
+}
+
+.oppora-app .metric-icon,
+.oppora-app .empty-icon,
+.oppora-app .mini-tag,
+.oppora-app .badge-neutral {
+  background: #e0f2ff;
+  color: var(--oppora-blue);
+}
+
+.oppora-app .btn-outline-primary {
+  border-color: #8bcff1;
+  color: var(--oppora-blue);
+}
+
+.oppora-app .btn-outline-primary:hover,
+.oppora-app .btn-outline-primary:focus {
+  border-color: var(--oppora-cyan);
+  background: #e0f2ff;
+  color: var(--oppora-navy);
+}
+
+.oppora-app .btn-soft {
+  border-color: #b6dff5;
+  background: #eaf6ff;
+  color: var(--oppora-blue);
+}
+
+.oppora-app .btn-soft:hover,
+.oppora-app .btn-soft:focus {
+  border-color: var(--oppora-cyan);
+  background: #c5eaff;
+  color: var(--oppora-navy);
+}
+
+.oppora-app .form-label {
+  color: #344967;
+}
+
+.oppora-app .form-control,
+.oppora-app .form-select {
+  border-color: #cddced;
+}
+
+.oppora-app .form-control:focus,
+.oppora-app .form-select:focus {
+  border-color: var(--oppora-cyan);
+  box-shadow: 0 0 0 .2rem rgba(56, 189, 248, .2);
+}
+
+.oppora-app .form-check-input:checked {
+  border-color: var(--oppora-blue);
+  background-color: var(--oppora-blue);
+}
+
+.oppora-app .table th {
+  color: #61728a;
+  border-bottom-color: var(--line);
+}
+
+.oppora-app .table td {
+  border-bottom-color: #edf4fa;
+}
+
+.oppora-app .source-note {
+  border-color: #b6dff5;
+  background: #eaf6ff;
+  color: #294766;
+}
+
+.oppora-app .progress {
+  background: #e0edf8;
+}
+
+.oppora-app .progress-bar {
+  background: var(--oppora-cyan);
+}
+
+.oppora-app .check-option:has(input:checked) {
+  border-color: #8bcff1;
+  background: #eaf6ff;
+}
+
+.oppora-app .check-option input {
+  accent-color: var(--oppora-blue);
+}
+
+.oppora-app .faq-list,
+.oppora-app .faq-item {
+  border-color: var(--line);
+}
+
+.oppora-app .faq-item summary:after {
+  color: var(--forest-2);
+}
+
+.oppora-app .app-footer {
+  border-color: #1c3568;
+  background: var(--oppora-navy);
+  color: var(--oppora-pale);
+}
+
+.oppora-app .footer-note {
+  color: #a7bddf;
+}
+
+.oppora-app a:focus-visible,
+.oppora-app button:focus-visible,
+.oppora-app input:focus-visible,
+.oppora-app select:focus-visible,
+.oppora-app textarea:focus-visible,
+.oppora-app summary:focus-visible {
+  outline: 3px solid var(--oppora-cyan);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .oppora-app .page-wrap {
+    padding-top: 28px;
+  }
+}
